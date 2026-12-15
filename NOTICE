@@ -1,0 +1,6 @@
+Fixate Reader
+Copyright (c) 2026 Jonas Leupe — MIT License (see LICENSE)
+
+Bundled third-party files keep their own licenses:
+- shared/Readability.js — Apache License 2.0 (shared/Readability-LICENSE.md)
+- shared/Inter.ttf — SIL Open Font License 1.1 (shared/Inter-OFL.txt)
