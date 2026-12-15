@@ -1,0 +1,12 @@
+# Build output (node build.mjs)
+dist/
+
+# Xcode
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# macOS / editors
+.DS_Store
+*.tmp

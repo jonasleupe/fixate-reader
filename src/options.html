@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Fixate Reader settings</title>
+<style>
+  :root {
+    --bg: #ffffff; --text: #1d1d1f; --muted: #6e6e73; --card: #f5f5f7; --line: rgba(0,0,0,.1); --accent: #0a66d8;
+    font: 14px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1c1c1e; --text: #f2f2f7; --muted: #98989f; --card: #2c2c2e; --line: rgba(255,255,255,.12); --accent: #4c9bff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px 22px 24px; background: var(--bg); color: var(--text); min-width: 360px; max-width: 560px; }
+  h2 { font-size: 12px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px 2px; }
+  section + section { margin-top: 22px; }
+  .modes { display: grid; gap: 8px; }
+  .mode { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: start; padding: 12px 14px; border-radius: 12px;
+          background: var(--card); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; }
+  .mode:has(input:checked) { box-shadow: inset 0 0 0 2px var(--accent); }
+  .mode input { grid-row: span 2; margin: 3px 0 0; accent-color: var(--accent); width: 16px; height: 16px; }
+  .mode b { font-weight: 600; }
+  .mode span { color: var(--muted); font-size: 13px; }
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 2px; border-radius: 10px; background: var(--card);
+         box-shadow: inset 0 0 0 1px var(--line); }
+  .seg label { text-align: center; padding: 7px 0; border-radius: 8px; color: var(--muted); cursor: pointer; font-weight: 500; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label:has(input:checked) { background: var(--bg); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.16); }
+  .seg label:has(input:focus-visible), .mode:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sample { margin: 10px 2px 0; font-size: 16px; line-height: 1.5; }
+  .note { margin: 18px 2px 0; color: var(--muted); font-size: 12px; }
+  kbd { font: inherit; font-weight: 600; color: var(--text); }
+</style>
+</head>
+<body>
+  <section>
+    <h2>Toolbar button</h2>
+    <div class="modes" role="radiogroup" aria-label="Toolbar button">
+      <label class="mode">
+        <input type="radio" name="mode" value="reader">
+        <b>Reader view</b>
+        <span>Swap the page for a clean, distraction-free article with your own font, size and theme, plus read-aloud.</span>
+      </label>
+      <label class="mode">
+        <input type="radio" name="mode" value="inplace">
+        <b>Keep site style</b>
+        <span>Leave the website exactly as it looks and only add the bold fade to its text.</span>
+      </label>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fixation strength</h2>
+    <div class="seg" role="radiogroup" aria-label="Fixation strength">
+      <label><input type="radio" name="ratio" value="0.35">Light</label>
+      <label><input type="radio" name="ratio" value="0.5">Medium</label>
+      <label><input type="radio" name="ratio" value="0.65">Strong</label>
+    </div>
+    <p class="sample" id="sample">Your eyes jump from word to word; a bold start gives each jump a place to land, so reading feels lighter.</p>
+  </section>
+
+  <p class="note">Click the toolbar button or press <kbd>Alt+Shift+R</kbd> to turn it on or off. Right-click any page to use the other mode once, or right-click the toolbar button to switch modes.</p>
+
+  <script src="fixate.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
